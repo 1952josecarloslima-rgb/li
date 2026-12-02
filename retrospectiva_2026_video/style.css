@@ -1,0 +1,166 @@
+/* =========================================================
+   Retrospectiva 2026 – LCP/LCE Ubu · Samarco
+   Folha de estilos das cenas (palco 1920×1080)
+   ========================================================= */
+
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/Inter-Regular.otf"); font-weight: 400; }
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/Inter-Medium.otf"); font-weight: 500; }
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/Inter-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: "InterLocal"; src: url("assets/fonts/Inter-ExtraBold.otf"); font-weight: 800; }
+
+:root {
+  --azul: #00335A;        /* Azul Samarco – fundo principal */
+  --azul-titulo: #003B6C; /* títulos */
+  --amarelo: #FFC000;     /* números e destaques */
+  --azul-claro: #59C6F2;  /* subtítulos em fundo escuro, linhas */
+  --laranja: #F37021;     /* alertas (uso pontual) */
+  --cinza: #B5BEC4;       /* cinza da marca */
+  --azul-cinza: #61889B;  /* textos secundários */
+  --fundo: #F3F5F7;
+  --branco: #FFFFFF;
+  --verde: #00A651;       /* só selos DEPOIS e ✓ */
+  --sombra: 0 8px 28px rgba(0, 51, 90, .10), 0 2px 6px rgba(0, 51, 90, .06);
+  /* Trebuchet MS não está disponível no ambiente de renderização; usamos a Inter
+     (embutida em assets/fonts, a mesma fonte do PDF aprovado) para que o layout
+     seja idêntico em qualquer computador. Para trocar, edite esta linha. */
+  --font: "InterLocal", "Inter", "Trebuchet MS", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; }
+body { font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+#stage {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--azul); transform-origin: 0 0;
+}
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.scene.on { display: block; }
+.scene.light { background: var(--fundo); color: var(--azul-titulo); }
+.scene.dark { background: var(--azul); color: var(--branco); }
+
+/* ---------- animações (todas pausadas e controladas pelo motor) ---------- */
+.a {
+  animation-duration: var(--du, .8s);
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { animation-play-state: paused !important; }
+.fu { animation-name: fu; }   /* fade + sobe */
+.fd { animation-name: fd; }   /* fade + desce */
+.fi { animation-name: fi; }   /* fade */
+.sl { animation-name: sl; }   /* entra pela esquerda */
+.sr { animation-name: sr; }   /* entra pela direita */
+.zi { animation-name: zi; }   /* zoom suave */
+.pop { animation-name: pop; animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); }
+.wipe { animation-name: wipe; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+.growy { animation-name: growy; transform-origin: 50% 100%; animation-timing-function: cubic-bezier(.3, .8, .3, 1); }
+.growx { animation-name: growx; transform-origin: 0 50%; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+.out { animation-name: out; animation-timing-function: ease-in-out; }
+@keyframes fu { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes fd { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+@keyframes fi { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sl { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes sr { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+@keyframes zi { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Ken Burns: zoom lento contínuo durante a cena */
+.ph { position: relative; overflow: hidden; background: #dfe5ea; }
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); display: block; }
+.kb > img, img.kb {
+  animation: kb var(--kbd, 10s) linear both; animation-delay: var(--kbdl, 0s);
+  transform-origin: var(--kbo, 50% 50%);
+}
+.kb2 > img { animation-name: kb2; }
+@keyframes kb { from { transform: scale(1.0); } to { transform: scale(1.09); } }
+@keyframes kb2 { from { transform: scale(1.09); } to { transform: scale(1.0); } }
+
+/* ---------- cabeçalho das cenas claras ---------- */
+.hdr { position: absolute; left: 80px; right: 80px; top: 46px; height: 120px; }
+.hdr .tag {
+  font-size: 22px; font-weight: 700; letter-spacing: .14em; color: var(--azul-cinza);
+  text-transform: uppercase;
+}
+.hdr h1 {
+  margin-top: 8px; font-size: 50px; line-height: 1.08; font-weight: 800; color: var(--azul-titulo);
+  text-transform: uppercase; letter-spacing: -.005em; max-width: 1380px;
+}
+.hdr .rule { position: absolute; left: 0; right: 380px; bottom: 0; height: 3px; background: var(--azul-titulo); }
+.brand { position: absolute; right: 0; top: 14px; display: flex; align-items: center; gap: 16px; }
+.brand .rt { text-align: right; font-size: 15px; line-height: 1.15; font-weight: 700; color: var(--azul-titulo); letter-spacing: .04em; }
+.brand .rt b { font-size: 19px; display: block; }
+.brand .bar { width: 2px; height: 46px; background: var(--azul-titulo); }
+.brand img { height: 44px; width: auto; }
+.sub { position: absolute; left: 80px; right: 80px; top: 186px; font-size: 32px; line-height: 1.3; color: var(--azul-titulo); }
+
+.body { position: absolute; left: 80px; right: 80px; top: 262px; bottom: 60px; }
+
+/* ---------- componentes ---------- */
+.card { background: var(--branco); border-radius: 18px; box-shadow: var(--sombra); padding: 28px; position: relative; overflow: hidden; }
+.card .lbl { font-size: 21px; font-weight: 700; letter-spacing: .12em; color: var(--azul-cinza); text-transform: uppercase; }
+.card h3 { font-size: 34px; line-height: 1.15; font-weight: 700; color: var(--azul-titulo); }
+.card p { font-size: 27px; line-height: 1.32; color: #2c4a63; }
+
+.badge {
+  position: absolute; left: 16px; top: 16px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 16px 7px 12px; border-radius: 999px;
+  font-size: 21px; font-weight: 800; letter-spacing: .1em; color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.badge img { width: 20px; height: 20px; }
+.badge.inl { position: relative; left: auto; top: auto; box-shadow: none; }
+.badge.antes { background: #6E7F89; }
+.badge.depois { background: var(--verde); }
+
+.result {
+  background: var(--azul); color: #fff; border-radius: 18px; padding: 26px 34px;
+  box-shadow: var(--sombra); position: relative; overflow: hidden;
+}
+.result .num { color: var(--amarelo); font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.result .txt { font-size: 28px; line-height: 1.3; margin-top: 12px; color: #fff; }
+.result.row { display: flex; align-items: center; gap: 30px; }
+.result.row .txt { margin-top: 0; }
+
+.stat { background: var(--branco); border-radius: 18px; box-shadow: var(--sombra); padding: 24px 30px; }
+.stat .num { font-size: 60px; font-weight: 800; color: var(--azul-titulo); line-height: 1; white-space: nowrap; }
+.stat .txt { font-size: 25px; color: var(--azul-cinza); margin-top: 10px; line-height: 1.25; }
+.stat.dk { background: var(--azul); }
+.stat.dk .num { color: var(--amarelo); }
+.stat.dk .txt { color: #fff; }
+
+.cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  background: rgba(0, 51, 90, .88); color: #fff; font-weight: 700; font-size: 25px;
+  padding: 12px 18px; line-height: 1.25;
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 10px; background: #E6EEF4; color: var(--azul-titulo);
+  font-weight: 700; font-size: 25px; padding: 12px 24px; border-radius: 999px;
+}
+.ck { color: var(--verde); font-weight: 800; }
+
+/* ---------- cena de capítulo ---------- */
+.chap .left { position: absolute; left: 0; top: 0; bottom: 0; width: 1000px; padding: 0 90px; }
+.chap .n { position: absolute; left: 90px; top: 230px; font-size: 250px; font-weight: 800; color: var(--amarelo); line-height: 1; letter-spacing: -.02em; }
+.chap h2 { position: absolute; left: 90px; right: 60px; top: 500px; font-size: 84px; line-height: 1.05; font-weight: 800; color: #fff; }
+.chap .ph1 { font-size: 36px; line-height: 1.35; color: var(--azul-claro); position: absolute; left: 90px; right: 90px; }
+.chap .photo { position: absolute; right: 0; top: 0; bottom: 0; width: 920px; }
+.chap .logo { position: absolute; left: 90px; bottom: 64px; height: 46px; }
+.chap .accent { position: absolute; left: 90px; width: 120px; height: 6px; background: var(--amarelo); }
+
+/* utilitários */
+.abs { position: absolute; }
+.row { display: flex; }
+.col { display: flex; flex-direction: column; }
+.yel { color: var(--amarelo); }
+.lb { color: var(--azul-claro); }
+.nowrap { white-space: nowrap; }

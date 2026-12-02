@@ -1,0 +1,127 @@
+/* Layouts específicos de cada cena (16:9, 1920×1080) */
+
+/* ---------- Abertura ---------- */
+.mosaic { position: absolute; left: 1000px; top: 0; width: 920px; height: 1080px;
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; }
+.open-l { position: absolute; left: 0; top: 0; width: 1000px; height: 1080px; padding-left: 96px; }
+.retro { position: absolute; top: 170px; font-size: 38px; font-weight: 700; letter-spacing: .55em; color: var(--amarelo); }
+.y2026 { position: absolute; top: 230px; font-size: 290px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: #fff; }
+.lab { position: absolute; top: 560px; width: 820px; font-size: 54px; line-height: 1.15; font-weight: 700; color: #fff; }
+.tagline { position: absolute; top: 720px; width: 800px; font-size: 34px; line-height: 1.35; color: var(--azul-claro); }
+.foot { position: absolute; bottom: 80px; display: flex; align-items: center; gap: 26px; }
+.foot .when { font-size: 24px; font-weight: 700; line-height: 1.2; color: #fff; letter-spacing: .04em; }
+.foot .vbar { width: 3px; height: 64px; background: var(--amarelo); }
+.foot img { height: 60px; }
+
+/* ---------- Números ---------- */
+.nums .ncard { position: absolute; left: 0; top: 20px; width: 860px; height: 600px; border-radius: 22px;
+  background: #fff; box-shadow: var(--sombra); padding: 0 64px; display: flex; flex-direction: column; justify-content: center; }
+.nums .ncard .big { font-size: 168px; font-weight: 800; line-height: 1; color: var(--azul-titulo); letter-spacing: -.02em; white-space: nowrap; }
+.nums .ncard .nl { font-size: 54px; font-weight: 700; color: var(--azul-titulo); margin-top: 40px; line-height: 1.12; }
+.nums .ncard .nd { font-size: 34px; color: var(--azul-cinza); margin-top: 22px; line-height: 1.3; }
+.nums .ncard.dk { background: var(--azul); }
+.nums .ncard.dk .big { color: var(--amarelo); }
+.nums .ncard.dk .nl { color: #fff; }
+.nums .ncard.dk .nd { color: var(--azul-claro); }
+.dots { position: absolute; left: 0; right: 0; top: 680px; display: flex; justify-content: center; gap: 16px; }
+.dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--cinza); }
+.dots i.on { background: var(--amarelo); width: 44px; border-radius: 8px; }
+
+/* ---------- Jornada ---------- */
+.jorn { display: flex; gap: 24px; }
+.jorn .jc { flex: 1; height: 580px; padding: 0; margin-top: 40px; }
+.jorn .jc .ph { height: 360px; }
+.jorn .jc .jn { position: absolute; left: 26px; top: 318px; width: 84px; height: 84px; border-radius: 50%;
+  background: var(--amarelo); color: var(--azul); font-size: 36px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; z-index: 3; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.jorn .jc h3 { padding: 64px 24px 0; font-size: 34px; hyphens: none; }
+
+/* ---------- Compressão ---------- */
+.vcard { position: absolute; left: 0; top: 0; width: 990px; height: 758px; padding: 0; background: #fff; }
+.vcard img.vid { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ab { padding: 24px 30px; height: 220px; }
+.ab .abt { font-size: 50px; font-weight: 800; color: var(--azul-titulo); margin-top: 14px; }
+.ab p { margin-top: 6px; font-size: 26px; color: var(--azul-cinza); }
+
+/* ---------- Gráficos de barras ---------- */
+.bars { position: absolute; left: 28px; right: 28px; top: 90px; height: 560px; display: flex; align-items: flex-end; gap: 16px; }
+.bars .b { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.bars .bar { width: 100%; border-radius: 6px 6px 0 0; }
+.bars .v { font-size: 26px; font-weight: 800; color: var(--azul-titulo); margin-bottom: 8px; }
+.bars .x { position: absolute; top: 100%; margin-top: 10px; font-size: 21px; color: var(--azul-cinza); text-align: center; line-height: 1.15; }
+#bd-bars { padding-bottom: 0; height: 500px; }
+.legend { position: absolute; left: 28px; right: 28px; bottom: 26px; display: flex; gap: 34px; font-size: 22px; color: var(--azul-titulo); }
+.legend i { display: inline-block; width: 20px; height: 20px; border-radius: 4px; margin-right: 10px; vertical-align: -3px; }
+.months { top: 80px; height: 560px; gap: 22px; }
+.months .x { font-size: 25px; }
+.months .v { font-size: 32px; }
+
+/* ---------- Ruído ---------- */
+.gauge { display: block; width: 580px; height: 350px; margin-top: 36px; }
+.gauge .needle { transform-origin: 290px 320px;
+  /* 60 dB = −90°, 110 dB = +90°: 94,2 → 79,3 dB */
+  transform: rotate(calc(33.12deg + (-20.52deg - 33.12deg) * var(--p, 0))); }
+.dbread { text-align: center; font-size: 120px; font-weight: 800; color: var(--azul-titulo); margin-top: 40px; line-height: 1; }
+.dbread small { font-size: 52px; }
+.dblim { text-align: center; font-size: 27px; color: var(--azul-cinza); margin-top: 18px; }
+
+/* ---------- Dispositivos (2×2) ---------- */
+.dev { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+.dev .card { display: flex; gap: 12px; padding: 20px; }
+.dev .card > .ph { width: 200px; height: 100%; border-radius: 10px; flex: none; }
+.dev .card .dt { padding-left: 14px; display: flex; flex-direction: column; justify-content: center; }
+.dev .card h3 { font-size: 31px; }
+.dev .card p { font-size: 25px; margin-top: 14px; color: #2c4a63; }
+
+/* ---------- Trios de cartões ---------- */
+.trio { display: flex; gap: 24px; }
+.trio .card { flex: 1; height: 758px; padding: 22px; }
+.trio .pp { display: flex; gap: 10px; height: 440px; }
+.trio .pp .ph { flex: 1; border-radius: 10px; }
+.trio h3 { margin-top: 22px; font-size: 33px; }
+.trio p { margin-top: 12px; font-size: 26px; }
+.art .card { padding: 0; }
+.art .card > .ph { height: 500px; }
+.art .lbl { padding: 28px 28px 0; }
+.art h3 { padding: 0 28px; margin-top: 12px; font-size: 40px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 280px 280px; gap: 12px; }
+.grid2 .ph { border-radius: 10px; }
+
+/* ---------- QR Code ---------- */
+.steps { margin-top: 26px; display: flex; flex-direction: column; gap: 26px; }
+.st { display: flex; gap: 22px; align-items: center; }
+.st i { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--amarelo); color: var(--azul);
+  font-style: normal; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.st b { display: block; font-size: 31px; color: var(--azul-titulo); }
+.st span { display: block; font-size: 25px; color: var(--azul-cinza); margin-top: 4px; }
+.note { position: absolute; left: 28px; right: 28px; bottom: 28px; background: #E6EEF4; border-radius: 12px;
+  padding: 22px 26px; font-size: 27px; font-weight: 700; color: var(--azul-titulo); }
+
+/* ---------- ITAK ---------- */
+.itak { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 26px; }
+.itak span { display: flex; align-items: center; justify-content: center; height: 150px; border-radius: 14px;
+  border: 3px solid var(--verde); background: #EAF7F0; color: var(--azul-titulo); font-size: 52px; font-weight: 800; }
+
+/* ---------- Ideias ---------- */
+.idv { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.idv .num { font-size: 72px; }
+
+/* ---------- Pessoas ---------- */
+.six { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 20px; }
+.six .ph { border-radius: 18px; }
+
+/* ---------- Desafios ---------- */
+.des { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 24px; }
+.des .card { padding: 30px; }
+.des .ic { width: 96px; height: 96px; border-radius: 50%; background: var(--azul); display: flex; align-items: center; justify-content: center; }
+.des .ic img { width: 54px; height: 54px; }
+.des .lbl { margin-top: 26px; }
+.des h3 { margin-top: 12px; font-size: 36px; }
+
+/* ---------- Encerramento ---------- */
+.veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,51,90,.55) 0%, rgba(0,51,90,.70) 45%, rgba(0,51,90,.93) 100%); }
+.veil2 { position: absolute; inset: 0; background: var(--azul); }
+.endtxt { position: absolute; left: 110px; right: 110px; bottom: 130px; color: #fff; }
+.endlogo { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+.endlogo img { height: 120px; }
