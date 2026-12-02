@@ -15,7 +15,7 @@ N = int(SR * DUR)
 rng = np.random.default_rng(2026)
 
 # marcos (s) – coincidem com as cenas do vídeo
-T_BUILD, T_MAIN, T_PESSOAS, T_DESAFIOS, T_FIM = 12.5, 39.0, 189.0, 219.0, 229.5
+T_BUILD, T_MAIN, T_PESSOAS, T_DESAFIOS, T_FIM = 13.1, 47.3, 192.1, 219.6, 229.4
 
 def midi(m): return 440.0 * 2 ** ((m - 69) / 12)
 

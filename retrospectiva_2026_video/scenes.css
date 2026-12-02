@@ -1,31 +1,56 @@
 /* Layouts específicos de cada cena (16:9, 1920×1080) */
 
 /* ---------- Abertura ---------- */
-.mosaic { position: absolute; left: 1000px; top: 0; width: 920px; height: 1080px;
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; }
+.montage { position: absolute; inset: 0; z-index: 1; background: #000; }
+.montage .ph { position: absolute; inset: 0; }
+.mveil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,51,90,.75) 0%, rgba(0,51,90,.25) 55%, rgba(0,51,90,.1) 100%); }
+.month { position: absolute; left: 96px; bottom: 90px; z-index: 3; font-size: 230px; font-weight: 800; line-height: 1;
+  color: #fff; letter-spacing: -.02em; }
+.month small { font-size: 60px; color: var(--amarelo); margin-left: 24px; letter-spacing: .02em; }
+.cpanel { position: absolute; inset: 0; z-index: 4; background: var(--azul); overflow: hidden; }
+.cols { position: absolute; left: 1010px; top: 0; width: 910px; height: 1080px; display: flex; gap: 12px; }
+.cols .col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.cols .col .ph { height: 330px; flex: none; border-radius: 6px; }
+.cols .c1, .cols .c3 { transform: translateY(calc(-380px + var(--lt, 0) * -32px)); }
+.cols .c2 { transform: translateY(calc(-900px + var(--lt, 0) * 32px)); }
+.cshade { position: absolute; left: 1010px; top: 0; width: 220px; height: 1080px; background: linear-gradient(90deg, var(--azul), rgba(0,51,90,0)); }
+.track { animation-name: track; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@keyframes track { from { opacity: 0; letter-spacing: 1.3em; } to { opacity: 1; letter-spacing: .55em; } }
+.open-l { z-index: 5; }
 .open-l { position: absolute; left: 0; top: 0; width: 1000px; height: 1080px; padding-left: 96px; }
 .retro { position: absolute; top: 170px; font-size: 38px; font-weight: 700; letter-spacing: .55em; color: var(--amarelo); }
 .y2026 { position: absolute; top: 230px; font-size: 290px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: #fff; }
-.lab { position: absolute; top: 560px; width: 820px; font-size: 54px; line-height: 1.15; font-weight: 700; color: #fff; }
+.open-l .lab { position: absolute; top: 560px; width: 820px; font-size: 54px; line-height: 1.15; font-weight: 700; color: #fff; }
 .tagline { position: absolute; top: 720px; width: 800px; font-size: 34px; line-height: 1.35; color: var(--azul-claro); }
 .foot { position: absolute; bottom: 80px; display: flex; align-items: center; gap: 26px; }
 .foot .when { font-size: 24px; font-weight: 700; line-height: 1.2; color: #fff; letter-spacing: .04em; }
 .foot .vbar { width: 3px; height: 64px; background: var(--amarelo); }
 .foot img { height: 60px; }
 
-/* ---------- Números ---------- */
-.nums .ncard { position: absolute; left: 0; top: 20px; width: 860px; height: 600px; border-radius: 22px;
-  background: #fff; box-shadow: var(--sombra); padding: 0 64px; display: flex; flex-direction: column; justify-content: center; }
-.nums .ncard .big { font-size: 168px; font-weight: 800; line-height: 1; color: var(--azul-titulo); letter-spacing: -.02em; white-space: nowrap; }
-.nums .ncard .nl { font-size: 54px; font-weight: 700; color: var(--azul-titulo); margin-top: 40px; line-height: 1.12; }
-.nums .ncard .nd { font-size: 34px; color: var(--azul-cinza); margin-top: 22px; line-height: 1.3; }
-.nums .ncard.dk { background: var(--azul); }
-.nums .ncard.dk .big { color: var(--amarelo); }
-.nums .ncard.dk .nl { color: #fff; }
-.nums .ncard.dk .nd { color: var(--azul-claro); }
-.dots { position: absolute; left: 0; right: 0; top: 680px; display: flex; justify-content: center; gap: 16px; }
-.dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--cinza); }
-.dots i.on { background: var(--amarelo); width: 44px; border-radius: 8px; }
+/* ---------- Números em tela cheia ---------- */
+.kn { background: var(--azul); }
+.kn.yel { background: var(--amarelo); }
+.kintro .kin { position: absolute; left: 110px; top: 250px; }
+.kintro .ky { font-size: 340px; font-weight: 800; line-height: .95; color: var(--amarelo); letter-spacing: -.03em; }
+.kintro .kw { font-size: 120px; font-weight: 800; line-height: 1.05; color: #fff; text-transform: uppercase; }
+.kph { position: absolute; right: 0; top: 0; bottom: 0; width: 820px; }
+.ktop { position: absolute; left: 110px; top: 80px; right: 110px; font-size: 24px; font-weight: 700; letter-spacing: .2em; color: var(--azul-claro); z-index: 2; }
+.ktop span { margin-left: 26px; color: var(--amarelo); }
+.kn.wp .ktop { right: 930px; }
+.kbody { position: absolute; left: 110px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; }
+.kn:not(.wp) .kbody { width: 1600px; }
+.kbody .pre { font-size: 56px; font-weight: 700; color: var(--azul-claro); text-transform: uppercase; letter-spacing: .06em; margin-bottom: -6px; }
+.kbody .big { font-weight: 800; line-height: 1; color: var(--amarelo); letter-spacing: -.03em; white-space: nowrap; }
+.kbody .lab { font-size: 66px; font-weight: 800; line-height: 1.08; color: #fff; margin-top: 26px; }
+.kbody .det { font-size: 36px; line-height: 1.3; color: var(--azul-claro); margin-top: 22px; }
+.kn.yel .big, .kn.yel .lab { color: var(--azul); }
+.kn.yel .det, .kn.yel .pre { color: var(--azul-titulo); }
+.kn.yel .ktop { color: var(--azul); }
+.kn.yel .ktop span { color: #fff; }
+.kbar { position: absolute; left: 110px; bottom: 80px; width: 560px; height: 8px; background: rgba(255,255,255,.18); border-radius: 4px; overflow: hidden; }
+.kbar i { display: block; height: 100%; background: var(--amarelo); }
+.kn.yel .kbar { background: rgba(0,51,90,.18); }
+.kn.yel .kbar i { background: var(--azul); }
 
 /* ---------- Jornada ---------- */
 .jorn { display: flex; gap: 24px; }
@@ -119,6 +144,8 @@
 .des h3 { margin-top: 8px; font-size: 31px; }
 
 /* ---------- Encerramento ---------- */
+#s31 .mont { position: absolute; inset: 0; }
+.art-chip { margin: 16px 28px 0; }
 .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,51,90,.55) 0%, rgba(0,51,90,.70) 45%, rgba(0,51,90,.93) 100%); }
 .veil2 { position: absolute; inset: 0; background: var(--azul); }
 .endtxt { position: absolute; left: 110px; right: 110px; bottom: 130px; color: #fff; }

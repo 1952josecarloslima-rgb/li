@@ -5,51 +5,61 @@
    de cada uma (seek) para gerar quadros determinísticos.
    ========================================================= */
 (function () {
-  const XF = 0.5;                 // duração da transição (fusão) entre cenas, em s
   const stage = document.getElementById('stage');
   const scenes = [...document.querySelectorAll('.scene')];
 
   // ---------- cabeçalhos e capítulos gerados a partir dos atributos ----------
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // título com revelação palavra por palavra (máscara)
+  const words = (txt, d0, step, cls = '') => esc(txt).split(' ').map((w, k) =>
+    `<span class="wm"><span class="a wr ${cls}" style="--d:${(d0 + k * step).toFixed(2)}s">${w}</span></span>`).join(' ');
   scenes.forEach(el => {
     el.style.setProperty('--kbd', (parseFloat(el.dataset.dur) + 1) + 's');
     const d = el.dataset;
     if (d.title && el.classList.contains('light')) {
-      const anim = d.static === undefined;   // data-static: cabeçalho sem animação (continuação)
-      const A = (cls, delay) => anim ? `class="${cls}" style="--d:${delay}s"` : `class="${cls.split(' ')[0]}"`;
+      const m = (d.tag || '').match(/^(\d+)\s*·\s*(.*)$/);
       el.insertAdjacentHTML('afterbegin',
         `<div class="hdr">
-           ${d.tag ? `<div ${A('tag a fi', 0)}><span class="tagtxt">${esc(d.tag)}</span></div>` : ''}
-           <h1 ${A('a fu', .1)}>${esc(d.title)}</h1>
-           <div ${anim ? 'class="rule a growx" style="--d:.2s;--du:1.1s"' : 'class="rule"'}></div>
-           <div class="brand"><div class="rt">RETROSPECTIVA<b>2026</b></div><div class="bar"></div>
-             <img src="assets/logo_samarco_azul.png" alt="Samarco"></div>
+           ${m ? `<div class="tag a sl" style="--d:.05s"><b>${m[1]}</b><span>${esc(m[2])}</span></div>` : ''}
+           <h1>${words(d.title, .15, .07)}</h1>
+           <div class="acc a growx" style="--d:.5s;--du:.9s"></div>
          </div>
-         ${d.sub ? `<div ${A('sub a fi', .45)}>${esc(d.sub)}</div>` : ''}`);
-      if (!d.tag) el.querySelector('.hdr h1').style.marginTop = '30px';
+         <img class="bug a fi" style="--d:.6s" src="assets/logo_samarco_azul.png" alt="Samarco">
+         ${d.sub ? `<div class="sub a fu" style="--d:.55s">${esc(d.sub)}</div>` : ''}`);
+      if (!m) el.querySelector('.hdr h1').style.marginTop = '34px';
     }
     if (el.classList.contains('chap')) {
+      const two = d.title.length > 22;
       el.insertAdjacentHTML('afterbegin',
-        `<div class="ph photo kb a fi" style="--du:1s;--op:${d.op || '50% 50%'}"><img src="${d.photo}" alt=""></div>
+        `<div class="ph photo kb a diag" style="--d:.15s;--du:1.1s;--op:${d.op || '50% 50%'}"><img src="${d.photo}" alt=""></div>
+         <div class="ybar a growx" style="--d:.05s;--du:.7s"></div>
          <div class="left">
-           <div class="n a fu" style="--d:.25s;--du:.9s">${esc(d.n)}</div>
-           <h2 class="a fu" style="--d:.6s">${esc(d.title)}</h2>
-           <div class="accent a growx" style="--d:1s;top:${d.title.length > 22 ? 720 : 630}px"></div>
-           <div class="ph1 a fi" style="--d:1.25s;--du:1s;top:${d.title.length > 22 ? 760 : 670}px">${esc(d.phrase)}</div>
+           <div class="n"><span class="wm"><span class="a wr" style="--d:.3s;--du:.9s">${esc(d.n)}</span></span></div>
+           <h2>${words(d.title, .65, .1)}</h2>
+           <div class="accent a growx" style="--d:1.1s;top:${two ? 720 : 630}px"></div>
+           <div class="ph1 a fu" style="--d:1.3s;--du:1s;top:${two ? 760 : 670}px">${esc(d.phrase)}</div>
            <img class="logo a fi" style="--d:1.5s" src="assets/logo_samarco_branco.png" alt="Samarco">
          </div>`);
     }
   });
 
   // ---------- linha do tempo ----------
+  // data-tr (transição de entrada): push | up | wipe | zoom | fade ; data-xf = duração (s)
   let t = 0;
   const TL = scenes.map((el, i) => {
     const dur = parseFloat(el.dataset.dur);
-    const item = { el, id: el.id, i, start: t, dur, name: el.dataset.name || el.id, sb: parseFloat(el.dataset.sb || (dur - .7)) };
-    t += dur - XF;
+    const tr = i === 0 ? 'none' : (el.dataset.tr || 'push');
+    const xf = i === 0 ? 0 : parseFloat(el.dataset.xf || (tr === 'wipe' ? .9 : .7));
+    if (i > 0) t -= xf;
+    const item = { el, id: el.id, i, start: t, dur, tr, xf, name: el.dataset.name || el.id, sb: parseFloat(el.dataset.sb || (dur - .7)) };
+    t += dur;
     return item;
   });
   const TOTAL = TL.length ? TL[TL.length - 1].start + TL[TL.length - 1].dur : 0;
+  const XF = .7;
+  const wipe = document.createElement('div');
+  wipe.id = 'wipe'; wipe.innerHTML = '<i class="w1"></i><i class="w2"></i>';
+  stage.appendChild(wipe);
 
   // ---------- utilidades ----------
   const easeOut = x => 1 - Math.pow(1 - x, 3);
@@ -103,17 +113,48 @@
     });
   }
 
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function seek(T) {
     const pend = [];
+    let wp = -1;                                   // progresso da transição em cortina
     for (const s of TL) {
       const lt = T - s.start;
       const vis = lt >= 0 && lt < s.dur;
       s.el.classList.toggle('on', vis);
       if (!vis) continue;
-      // fusão de entrada: a cena seguinte aparece por cima
-      s.el.style.opacity = s.i > 0 && lt < XF ? (lt / XF).toFixed(3) : '1';
+      const nx = TL[s.i + 1];
+      const pin = s.i > 0 && lt < s.xf ? lt / s.xf : -1;                      // entrando
+      const pout = nx && T >= nx.start ? (T - nx.start) / nx.xf : -1;          // saindo
+      // câmera virtual: aproximação lenta e contínua
+      const cam = 1 + .03 * (lt / s.dur);
+      let tf = '', op = 1;
+      if (pin >= 0) {
+        const e = eio(pin);
+        if (s.tr === 'push') tf = `translateX(${(1 - e) * 100}%)`;
+        if (s.tr === 'up') tf = `translateY(${(1 - e) * 100}%)`;
+        if (s.tr === 'zoom') { tf = `scale(${1.12 - .12 * e})`; op = e; }
+        if (s.tr === 'fade') op = e;
+        if (s.tr === 'wipe') { op = pin >= .5 ? 1 : 0; wp = pin; }
+      }
+      if (pout >= 0) {
+        const e = eio(pout);
+        if (nx.tr === 'push') tf = `translateX(${-e * 100}%)`;
+        if (nx.tr === 'up') tf = `translateY(${-e * 100}%)`;
+        if (nx.tr === 'zoom') tf = `scale(${1 + .06 * e})`;
+        if (nx.tr === 'wipe') { op = pout < .5 ? 1 : 0; wp = pout; }
+      }
+      s.el.style.opacity = String(op);
+      s.el.style.transform = `${tf} scale(${cam.toFixed(4)})`;
       s.el.style.zIndex = String(10 + s.i);
+      s.el.style.setProperty('--lt', lt.toFixed(3));
       sceneLocal(s.el, lt);
+    }
+    // cortina com as cores da marca (amarelo e azul) cruzando a tela
+    wipe.style.display = wp >= 0 ? 'block' : 'none';
+    if (wp >= 0) {
+      const x = (p, d) => (eio(clamp01((p - d) / .85)) * 300 - 150).toFixed(2);
+      wipe.children[0].style.transform = `translateX(${x(wp, 0)}%) skewX(-14deg)`;
+      wipe.children[1].style.transform = `translateX(${x(wp, .1)}%) skewX(-14deg)`;
     }
     for (const v of vids) {
       const s = TL.find(x => x.el.contains(v.img));
