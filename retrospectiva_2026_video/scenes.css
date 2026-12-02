@@ -111,13 +111,12 @@
 .six { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 20px; }
 .six .ph { border-radius: 18px; }
 
-/* ---------- Desafios ---------- */
-.des { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 24px; }
-.des .card { padding: 30px; }
-.des .ic { width: 96px; height: 96px; border-radius: 50%; background: var(--azul); display: flex; align-items: center; justify-content: center; }
+/* ---------- Desafios (3×3) ---------- */
+.des { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
+.des .card { display: flex; align-items: center; gap: 26px; padding: 22px 30px; }
+.des .ic { flex: none; width: 96px; height: 96px; border-radius: 50%; background: var(--azul); display: flex; align-items: center; justify-content: center; }
 .des .ic img { width: 54px; height: 54px; }
-.des .lbl { margin-top: 26px; }
-.des h3 { margin-top: 12px; font-size: 36px; }
+.des h3 { margin-top: 8px; font-size: 31px; }
 
 /* ---------- Encerramento ---------- */
 .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,51,90,.55) 0%, rgba(0,51,90,.70) 45%, rgba(0,51,90,.93) 100%); }
