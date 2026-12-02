@@ -17,7 +17,7 @@ const asset = p => url.pathToFileURL(path.join(ROOT, p)).href;
 
 // títulos das cenas escuras (sem data-title)
 const SPECIAL = {
-  s01: ['Retrospectiva', '2026'], c01: ['Capítulo 01', 'Inovação e PD&I'], c02: ['Capítulo 02', 'Saúde e segurança'],
+  s01: ['Retrospectiva 2026', 'Inovação, segurança, qualidade e pessoas'], c01: ['Capítulo 01', 'Inovação e PD&I'], c02: ['Capítulo 02', 'Saúde e segurança'],
   c03: ['Capítulo 03', 'Equipamentos e infraestrutura'], c04: ['Capítulo 04', 'Qualidade e conhecimento'],
   c05: ['Capítulo 05', 'Pessoas'], s30: ['Retrospectiva 2026', 'Desafios 2027'], s31: ['Retrospectiva 2026', 'Obrigado, equipe!'],
 };
@@ -51,7 +51,8 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 const list = [];
 for (const [i, s] of TL.entries()) {
   const [tag, title] = SPECIAL[s.id] || [s.tag || 'Retrospectiva 2026', s.title];
-  await page.setContent(html(tag, title), { waitUntil: 'load' });
+  const hf = path.join(dir, 'card.html'); fs.writeFileSync(hf, html(tag, title));
+  await page.goto(url.pathToFileURL(hf).href, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   // título longo: reduz a fonte até caber em 3 linhas
   await page.evaluate(() => { const t = document.querySelector('.title'); let f = 70; while (t.offsetHeight > 240 && f > 48) { f -= 2; t.style.fontSize = f + 'px'; } });
