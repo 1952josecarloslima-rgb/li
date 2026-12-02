@@ -36,3 +36,15 @@ de preferência com fade de entrada e saída: `-af "afade=t=in:d=2,afade=t=out:s
 
 Fonte: Inter (embutida em `assets/fonts`, licença SIL OFL), a mesma do PDF aprovado. Trebuchet MS não estava
 disponível no ambiente de renderização.
+
+## Arquivos que não estão no repositório
+Por segurança, o repositório guarda só o código. Fotos, logos, fontes, vídeos e saídas (`assets/`, `output/`)
+ficam fora. Para recriar `assets/` a partir do PPTX aprovado:
+```bash
+mkdir -p assets/pptx assets/video assets/fonts tmp && unzip -q Retrospectiva_2026_LCP_Ubu.pptx 'ppt/media/*' -d tmp
+cp tmp/ppt/media/image-* assets/pptx/
+cp tmp/ppt/media/image-1-7.png assets/logo_samarco_branco.png     # logo branco (fundo escuro)
+cp tmp/ppt/media/image-1003-1.png assets/logo_samarco_azul.png    # logo azul e cinza (fundo claro)
+ffmpeg -i tmp/ppt/media/media-5-3.mp4 -vf scale=960:736:flags=lanczos -q:v 3 assets/video/f_%04d.jpg
+# fontes Inter (SIL OFL): copie Inter-Regular/Medium/SemiBold/Bold/ExtraBold.otf para assets/fonts
+```
