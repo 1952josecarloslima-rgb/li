@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cartões da Manu — Painel Jovem</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{--navy:#141850;--ink:#0f1240;--aqua:#7ff0b4;--aqua2:#1f9a63;--cream:#efeadc;--muted:#5a5f86;--line:#d9dbe8;--red:#e2342b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat';color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* modo cartão único (A6) */
+  @page single{size:105mm 148mm;margin:0}
+  body.single .sheet{page:single}
+  body.single .card{display:none}
+  body.single .card.on{display:flex}
+  body.single .sheet{width:105mm;height:148mm}
+
+  /* modo folha A4 com 4 espaços e marcas de corte */
+  @page a4{size:210mm 297mm;margin:0}
+  body.a4 .sheet{page:a4;width:210mm;height:297mm;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;position:relative}
+  body.a4 .sheet::before,body.a4 .sheet::after{content:"";position:absolute;background:none}
+  body.a4 .cutv{position:absolute;left:105mm;top:0;bottom:0;border-left:.2mm dashed #b8bbd0}
+  body.a4 .cuth{position:absolute;top:148.5mm;left:0;right:0;border-top:.2mm dashed #b8bbd0}
+  body.a4 .slot{display:flex;align-items:center;justify-content:center}
+  body.a4 .empty{font-size:7pt;color:#b8bbd0;text-align:center;line-height:1.4}
+
+  .card{width:105mm;height:148mm;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+
+  .head{background:var(--navy);color:var(--cream);padding:3.6mm 4.5mm 3.2mm;position:relative}
+  .head .row{display:flex;align-items:center;gap:2.2mm}
+  .head img{width:6.5mm}
+  .head .pj{font-weight:900;font-size:6.2pt;letter-spacing:.14em;background:var(--cream);color:var(--navy);padding:.5mm 1.8mm}
+  .head .num{margin-left:auto;font-family:'Anton';font-size:19pt;line-height:1;color:var(--aqua)}
+  .head .num small{font-size:9pt;color:var(--cream);opacity:.7}
+  .head h1{font-family:'Anton';font-weight:400;font-size:21pt;line-height:1;margin-top:2.2mm;letter-spacing:.01em}
+  .head .manu{font-family:'Knewave';font-size:10.5pt;color:var(--aqua);margin-top:.6mm}
+  .head .when{position:absolute;right:4.5mm;bottom:3.4mm;font-weight:800;font-size:6.6pt;letter-spacing:.06em;color:var(--aqua)}
+
+  .body{flex:1;padding:3mm 4.5mm 2.4mm;display:flex;flex-direction:column;gap:2.2mm;font-size:var(--fs);line-height:1.32}
+  .lbl{display:inline-block;font-weight:900;font-size:5.8pt;letter-spacing:.14em;color:var(--ink);background:var(--aqua);padding:.4mm 1.6mm;margin-bottom:.8mm}
+  .lbl.dark{background:var(--navy);color:var(--aqua)}
+  .say{font-weight:800;font-size:10.5pt;color:var(--navy)}
+  ul{list-style:none}
+  ul li{position:relative;padding-left:3.2mm;margin:.55mm 0}
+  ul li::before{content:"";position:absolute;left:0;top:1.35mm;width:1.4mm;height:1.4mm;background:var(--aqua2);border-radius:50%}
+  ol{list-style:none;counter-reset:n}
+  ol li{counter-increment:n;position:relative;padding-left:4.2mm;margin:.55mm 0}
+  ol li::before{content:counter(n);position:absolute;left:0;top:.15mm;width:3.1mm;height:3.1mm;border-radius:50%;background:var(--navy);
+    color:var(--aqua);font-weight:900;font-size:5.6pt;display:flex;align-items:center;justify-content:center}
+  .q b{font-weight:900}
+  .who{display:inline-block;font-weight:900;font-size:5.6pt;letter-spacing:.08em;background:var(--cream);padding:.2mm 1.2mm;margin-right:1mm;vertical-align:.3mm}
+  .who.all{background:var(--aqua)}
+  .blk{border-left:.9mm solid var(--aqua);padding-left:2.2mm}
+  .blk h3{font-weight:900;font-size:7.6pt;letter-spacing:.06em;color:var(--navy);margin-bottom:.6mm}
+  .blk .q + .q{margin-top:.7mm}
+  .verse{font-style:italic;background:#f4f6fb;border-left:.9mm solid var(--aqua);padding:1.4mm 2.2mm}
+  .verse b{font-style:normal;font-weight:900;font-size:6pt;letter-spacing:.08em;color:var(--aqua2)}
+  .tip{margin-top:auto;background:var(--cream);border-radius:1.6mm;padding:1.8mm 2.4mm;font-size:7.4pt;line-height:1.3}
+  .tip b{font-weight:900;letter-spacing:.04em}
+  .qs li{counter-increment:none;padding-left:0;margin:0}
+  .qs li::before{display:none}
+  .qs li + li{margin-top:1.1mm;padding-top:1.1mm;border-top:.15mm dashed var(--line)}
+  .intro{font-size:7.2pt;color:var(--muted);font-weight:600}
+  .flash h3{color:var(--aqua2)}
+  .res{border-left-color:var(--cream)}
+  .res h3{color:var(--muted)}
+  .head h1{font-size:19pt}
+  .final{font-family:'Knewave';font-size:15pt;color:var(--navy);line-height:1.1}
+  .final span{color:var(--aqua2)}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+
+  <!-- ===================== CARTÃO 1 · ABERTURA + BLOCO 1 ===================== -->
+  <div class="slot"><div class="card" id="c1" style="--fs:7.3pt">
+    <div class="head">
+      <div class="row"><img src="logo_white.png" alt=""><span class="pj">PAINEL JOVEM</span><span class="num">1<small>/3</small></span></div>
+      <h1>ABERTURA</h1>
+      <div class="manu">com a Manu</div>
+      <div class="when">+ BLOCO 1 · A ROTINA REAL</div>
+    </div>
+    <div class="body">
+      <div>
+        <span class="lbl">ABERTURA</span>
+        <div class="say">“Olá, pessoal! Boa noite!”</div>
+        <ul>
+          <li>Quem aqui tem um sonho? Muitos realizam… e <b>se afastam da igreja</b>. Hoje é <b>bate-papo</b> com quem continua firme.</li>
+          <li>Leia <b>2 Pedro 3:18</b>: “cresçam na graça e no conhecimento…”</li>
+          <li>Chame: <b>Nathallie</b> (farmácia, Min. de Casais) · <b>Adriano</b> (mineração, pastor) · <b>Gean</b> (beach soccer, Seleção).</li>
+        </ul>
+      </div>
+      <div class="blk">
+        <h3>BLOCO 1 · A ROTINA REAL</h3>
+        <ol class="qs">
+          <li><span class="who all">TODOS · 6</span>Descreve uma terça-feira normal sua: que horas acorda, o que faz, que horas termina o dia?</li>
+          <li><span class="who ">NATHALLIE · 1</span>Ter uma empresa há mais de 20 anos é ser a última a sair e a primeira a resolver problema. Como você separa o tempo da empresa do tempo de Deus e da família?</li>
+          <li><span class="who ">NATHALLIE · 2</span>Você lidera casais. O que aprendeu no seu casamento sobre equilibrar trabalho e casa?</li>
+          <li><span class="who ">ADRIANO · 1</span>Mineração tem escala, turno, cobrança por resultado. Como é ser pastor e analista ao mesmo tempo? Já teve que escolher entre os dois?</li>
+          <li><span class="who ">ADRIANO · 2</span>Como você faz para chegar em casa e ainda ser marido e pai presente para a Rubiene, a Sophia e o Emanuel?</li>
+          <li><span class="who ">GEAN · 1</span>Atleta tem treino, jogo no fim de semana, viagem. Como fica o culto e o serviço na igreja com essa agenda?</li>
+          <li><span class="who ">GEAN · 2</span>Quando você está fora, num hotel em outro país, o que faz para não esfriar?</li>
+        </ol>
+      </div>
+      <div class="tip"><b>COMO CONDUZIR:</b> pergunta direcionada primeiro, depois abra para os outros dois. Uns 4 a 5 min por pergunta.</div>
+    </div>
+  </div></div>
+  <!-- ===================== CARTÃO 2 · BLOCO 2 ===================== -->
+  <div class="slot"><div class="card" id="c2" style="--fs:7.9pt">
+    <div class="head">
+      <div class="row"><img src="logo_white.png" alt=""><span class="pj">PAINEL JOVEM</span><span class="num">2<small>/3</small></span></div>
+      <h1>BLOCO 2</h1>
+      <div class="manu">com a Manu</div>
+      <div class="when">QUANDO O SONHO CHEGA</div>
+    </div>
+    <div class="body">
+      <div class="intro">Casamento, emprego, carreira, viagens: o que muda e o que tenta afastar da igreja.</div>
+      <div class="blk">
+        <ol class="qs">
+          <li><span class="who all">TODOS · 7</span>Por que vocês acham que tanto jovem se afasta da igreja justamente quando o sonho se realiza, no casamento ou no primeiro emprego?</li>
+          <li><span class="who ">NATHALLIE · 3</span>Abrir e manter um negócio exige muito. Em algum momento a empresa “pediu” o lugar de Deus? Como você percebeu e reagiu?</li>
+          <li><span class="who ">NATHALLIE · 4</span>Para o jovem que vai casar agora: o que um casal precisa combinar antes do casamento para não sair da igreja depois?</li>
+          <li><span class="who ">ADRIANO · 3</span>Quando surgiu uma promoção, um turno melhor ou uma proposta que batia com o horário da igreja, o que você levou em conta para decidir?</li>
+          <li><span class="who ">ADRIANO · 4</span>Como pai, o que você quer que a Sophia e o Emanuel vejam em você sobre trabalho e fé?</li>
+          <li><span class="who ">GEAN · 3</span>Defender a Seleção Brasileira é o sonho de muita gente. Quando isso aconteceu, o que mudou em você e o que fez questão de não deixar mudar?</li>
+          <li><span class="who ">GEAN · 4</span>No esporte tem fama, festa, ambiente que não ajuda. Como você se posicionou como cristão no vestiário?</li>
+        </ol>
+      </div>
+      <div class="tip"><b>LEMBRETE:</b> resposta longa? Agradeça com carinho e passe para o próximo. Puxe histórias reais: “me conta uma vez em que…”</div>
+    </div>
+  </div></div>
+  <!-- ===================== CARTÃO 3 · BLOCO 3 + ENCERRAMENTO ===================== -->
+  <div class="slot"><div class="card" id="c3" style="--fs:8.1pt">
+    <div class="head">
+      <div class="row"><img src="logo_white.png" alt=""><span class="pj">PAINEL JOVEM</span><span class="num">3<small>/3</small></span></div>
+      <h1>BLOCO 3</h1>
+      <div class="manu">com a Manu</div>
+      <div class="when">CONSTÂNCIA + PASSAGEM</div>
+    </div>
+    <div class="body">
+      <div class="intro">O que mantém cada um firme no ministério, nas fases boas e ruins.</div>
+      <div class="blk">
+        <ol class="qs">
+          <li><span class="who all">TODOS · 8</span>O que é “servir” para vocês? Por que não basta só ir ao culto?</li>
+          <li><span class="who all">TODOS · 9</span>Qual hábito simples mantém vocês firmes mesmo nas semanas mais cheias?</li>
+          <li><span class="who ">NATHALLIE · 5</span>Liderar casais exige estar bem em casa. O que você faz quando a semana em casa foi difícil e no sábado tem encontro do ministério?</li>
+          <li><span class="who ">ADRIANO · 5</span>Pastor também passa por deserto. Como você cuida da sua vida com Deus, para além de pregar e cuidar dos outros?</li>
+          <li><span class="who ">GEAN · 5</span>Goleiro é a última linha de defesa. Qual é a sua “última linha de defesa” para não se afastar de Deus?</li>
+        </ol>
+      </div>
+      <div class="blk flash">
+        <h3>⚡ RELÂMPAGO · UMA FRASE CADA</h3>
+        <ol class="qs"><li><span class="who all">TODOS · 10</span>Se pudesse voltar e dar um conselho para você mesmo aos 18 anos, qual seria?</li></ol>
+      </div>
+      <div class="blk res">
+        <h3>RESERVA · SE SOBRAR TEMPO</h3>
+        <ol class="qs">
+          <li><span class="who all">TODOS</span>Como saber se estou crescendo de verdade ou só ficando ocupado?</li>
+          <li><span class="who all">TODOS</span>Dá para ter um sonho grande e ainda servir na igreja?</li>
+          <li><span class="who all">TODOS</span>Só um minuto para convencer um jovem a não largar a igreja: o que diriam?</li>
+        </ol>
+      </div>
+      <div class="tip"><b>PARA FECHAR:</b> agradeça aos 3 convidados, peça palmas e chame quem vai fazer o encerramento. Lembre da comunhão no final.</div>
+    </div>
+  </div></div>
+
+  <div class="slot"><div class="empty">espaço livre<br>(corte e descarte)</div></div>
+  <div class="cutv"></div><div class="cuth"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search), c = q.get('c');
+  if (c) { document.body.classList.add('single'); document.getElementById('c' + c).classList.add('on');
+           document.querySelectorAll('.cutv,.cuth,.empty').forEach(e => e.remove()); }
+  else document.body.classList.add('a4');
+</script>
+</body>
+</html>
